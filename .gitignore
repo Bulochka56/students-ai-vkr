@@ -1,0 +1,72 @@
+# Секреты
+.env
+*.key
+
+# Датасет с персональными данными: не в git
+data/dataset/
+*.jpg
+*.jpeg
+*.png
+*.heic
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Flutter / Android
+mobile/build/
+mobile/.dart_tool/
+*.apk
+
+# Модели и тяжёлые артефакты
+*.pt
+*.pth
+*.onnx
+*.gguf
+models/
+
+# Контекст для Claude: только локально, в репозиторий не попадает
+CLAUDE.md
+
+# Секреты: любые .env-варианты, кроме примера
+.env.*
+!.env.example
+
+# Кэши тестов и инструментов
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Загруженные пользователями фото на бэкенде
+backend/storage/
+
+# Личные данные (ФИО и т. п.)
+shared/chat_context.md
+
+# Методичка вуза (авторские права)
+thesis/*.pdf
+
+# Виртуальные окружения (любые варианты)
+.venv*/
+venv*/
+
+# Flutter: сборки, кэши, IDE
+build/
+.dart_tool/
+.idea/
+*.iml
+.flutter-plugins-dependencies
+local.properties
+
+# Веса моделей и кэши
+*.safetensors
+*.bin
+*.ckpt
+.cache/
+
+# Локальный контекст автора и журнал координатора
+AGENTS.md
+shared/STATUS.md
+
