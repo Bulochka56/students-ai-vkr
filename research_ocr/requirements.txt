@@ -1,0 +1,14 @@
+# Базовое (метрики, данные, предобработка)
+numpy
+pillow
+opencv-python
+rapidfuzz
+# Tesseract: ещё нужна программа Tesseract-OCR + rus.traineddata (см. README.md)
+pytesseract
+# EasyOCR и TrOCR: сначала PyTorch с CUDA с pytorch.org (для RTX 4060), затем:
+easyocr
+transformers
+sentencepiece
+# PaddleOCR: лучше в отдельном виртуальном окружении (см. README.md)
+# paddlepaddle
+# paddleocr

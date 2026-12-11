@@ -1,0 +1,3 @@
+huggingface_hub>=0.24
+pillow>=10
+# kaggle>=1.6  # нужен только для автоматической загрузки Cyrillic Handwriting (токен Kaggle)

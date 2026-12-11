@@ -1,0 +1,70 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
+
+import '../models.dart';
+import 'notes_api.dart';
+
+/// Реальный клиент. Формат по backend/README.md (предложение для api_spec v0.2).
+class HttpNotesApi implements NotesApi {
+  final Uri base;
+  final http.Client _client;
+
+  HttpNotesApi(String baseUrl, {http.Client? client})
+      : base = Uri.parse(baseUrl),
+        _client = client ?? http.Client();
+
+  Uri _u(String path, [Map<String, String>? query]) =>
+      base.replace(path: path, queryParameters: query);
+
+  Map<String, dynamic> _json(http.Response r) {
+    if (r.statusCode < 200 || r.statusCode >= 300) {
+      throw ApiException('Ошибка сервера ${r.statusCode}', statusCode: r.statusCode);
+    }
+    return jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
+  }
+
+  @override
+  Future<String> uploadNote(List<XFile> pages) async {
+    final req = http.MultipartRequest('POST', _u('/notes'));
+    for (final p in pages) {
+      req.files.add(http.MultipartFile.fromBytes('files', await p.readAsBytes(),
+          filename: p.name.isEmpty ? 'page.jpg' : p.name));
+    }
+    final r = await http.Response.fromStream(await _client.send(req));
+    return _json(r)['note_id'] as String;
+  }
+
+  @override
+  Future<Note> getNote(String id) async => Note.fromJson(_json(await _client.get(_u('/notes/$id'))));
+
+  @override
+  Future<List<Note>> listNotes({String? subject, String? topic, String? query}) async {
+    final qp = <String, String>{
+      if (subject != null) 'subject': subject,
+      if (topic != null) 'topic': topic,
+      if (query != null && query.isNotEmpty) 'q': query,
+    };
+    final j = _json(await _client.get(_u('/notes', qp.isEmpty ? null : qp)));
+    return ((j['items'] as List?) ?? const [])
+        .whereType<Map<String, dynamic>>()
+        .map(Note.fromJson)
+        .toList();
+  }
+
+  @override
+  Future<ChatAnswer> chat(String id, String question) async {
+    final r = await _client.post(_u('/notes/$id/chat'),
+        headers: {'Content-Type': 'application/json'}, body: jsonEncode({'question': question}));
+    return ChatAnswer.fromJson(_json(r));
+  }
+
+  @override
+  Future<void> deleteNote(String id) async {
+    final r = await _client.delete(_u('/notes/$id'));
+    if (r.statusCode != 204 && (r.statusCode < 200 || r.statusCode >= 300)) {
+      throw ApiException('Ошибка сервера ${r.statusCode}', statusCode: r.statusCode);
+    }
+  }
+}
