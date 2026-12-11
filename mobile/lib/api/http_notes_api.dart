@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../models.dart';
@@ -29,8 +30,17 @@ class HttpNotesApi implements NotesApi {
   Future<String> uploadNote(List<XFile> pages) async {
     final req = http.MultipartRequest('POST', _u('/notes'));
     for (final p in pages) {
+      final name = p.name.isEmpty ? 'page.jpg' : p.name;
+      final extension = name.split('.').last.toLowerCase();
+      final mimeType = switch (extension) {
+        'jpg' || 'jpeg' => 'image/jpeg',
+        'png' => 'image/png',
+        'heic' => 'image/heic',
+        'webp' => 'image/webp',
+        _ => p.mimeType ?? 'application/octet-stream',
+      };
       req.files.add(http.MultipartFile.fromBytes('files', await p.readAsBytes(),
-          filename: p.name.isEmpty ? 'page.jpg' : p.name));
+          filename: name, contentType: MediaType.parse(mimeType)));
     }
     final r = await http.Response.fromStream(await _client.send(req));
     return _json(r)['note_id'] as String;
