@@ -1,4 +1,4 @@
-// Модели по shared/api_spec.md v0.1 и предложению backend для v0.2
+// Модели по shared/api_spec.md v0.2
 // (см. backend/README.md, «Вопросы к контракту»). Поля, которых нет в
 // контракте, читаются терпимо (null допустим), чтобы переход на v0.2 не ломал UI.
 
@@ -54,6 +54,20 @@ class Note {
       );
 }
 
+class NoteUpload {
+  final String noteId;
+  final String status;
+  final int pages;
+
+  const NoteUpload({required this.noteId, required this.status, required this.pages});
+
+  factory NoteUpload.fromJson(Map<String, dynamic> j) => NoteUpload(
+        noteId: (j['note_id'] ?? j['id']) as String,
+        status: (j['status'] as String?) ?? 'processing',
+        pages: (j['pages'] as num?)?.toInt() ?? 0,
+      );
+}
+
 class ChatSource {
   final int? page;
   final String fragment;
@@ -80,3 +94,4 @@ class ChatAnswer {
         answerable: (j['answerable'] as bool?) ?? false,
       );
 }
+

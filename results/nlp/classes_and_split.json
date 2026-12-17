@@ -1,0 +1,42 @@
+{
+  "seed": 42,
+  "n_lectures": 18,
+  "train_size": 12,
+  "validation_size": 6,
+  "subject_classes": [
+    "bio",
+    "cs",
+    "econ",
+    "hist",
+    "math",
+    "phys"
+  ],
+  "topic_classes": [
+    "01",
+    "02",
+    "03"
+  ],
+  "topic_class_definition": "номер темы внутри предмета (01/02/03); название в lecture_catalog.csv",
+  "train_ids": [
+    "bio_01",
+    "bio_03",
+    "cs_01",
+    "cs_02",
+    "econ_01",
+    "econ_03",
+    "hist_01",
+    "hist_02",
+    "math_02",
+    "math_03",
+    "phys_02",
+    "phys_03"
+  ],
+  "validation_ids": [
+    "bio_02",
+    "cs_03",
+    "econ_02",
+    "hist_03",
+    "math_01",
+    "phys_01"
+  ]
+}

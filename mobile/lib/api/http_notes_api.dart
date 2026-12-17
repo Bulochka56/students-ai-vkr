@@ -7,7 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import '../models.dart';
 import 'notes_api.dart';
 
-/// Реальный клиент. Формат по backend/README.md (предложение для api_spec v0.2).
+/// Реальный клиент. Формат по backend/README.md.
 class HttpNotesApi implements NotesApi {
   final Uri base;
   final http.Client _client;
@@ -21,13 +21,18 @@ class HttpNotesApi implements NotesApi {
 
   Map<String, dynamic> _json(http.Response r) {
     if (r.statusCode < 200 || r.statusCode >= 300) {
-      throw ApiException('Ошибка сервера ${r.statusCode}', statusCode: r.statusCode);
+      var detail = 'Ошибка сервера ${r.statusCode}';
+      try {
+        final body = jsonDecode(utf8.decode(r.bodyBytes));
+        if (body is Map && body['detail'] is String) detail = body['detail'] as String;
+      } catch (_) {}
+      throw ApiException(detail, statusCode: r.statusCode);
     }
     return jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
   }
 
   @override
-  Future<String> uploadNote(List<XFile> pages) async {
+  Future<NoteUpload> uploadNote(List<XFile> pages) async {
     final req = http.MultipartRequest('POST', _u('/notes'));
     for (final p in pages) {
       final name = p.name.isEmpty ? 'page.jpg' : p.name;
@@ -43,7 +48,7 @@ class HttpNotesApi implements NotesApi {
           filename: name, contentType: MediaType.parse(mimeType)));
     }
     final r = await http.Response.fromStream(await _client.send(req));
-    return _json(r)['note_id'] as String;
+    return NoteUpload.fromJson(_json(r));
   }
 
   @override
@@ -78,3 +83,4 @@ class HttpNotesApi implements NotesApi {
     }
   }
 }
+

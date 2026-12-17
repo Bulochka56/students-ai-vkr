@@ -1,0 +1,5 @@
+{
+  "provider": null,
+  "status": "unavailable",
+  "reason": "LLM endpoint/model not configured; no corpus text was sent externally"
+}

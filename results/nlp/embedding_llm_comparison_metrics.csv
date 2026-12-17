@@ -1,0 +1,31 @@
+model,target,metric,value,status,train_size,validation_size,seed,embedding_dimensions
+lsa_embedding+logistic_regression,subject,accuracy,1.000000,ok,12,6,42,11
+lsa_embedding+logistic_regression,subject,macro_f1,1.000000,ok,12,6,42,11
+lsa_embedding+logistic_regression,subject,weighted_f1,1.000000,ok,12,6,42,11
+lsa_embedding+logistic_regression,topic,accuracy,0.000000,ok,12,6,42,11
+lsa_embedding+logistic_regression,topic,macro_f1,0.000000,ok,12,6,42,11
+lsa_embedding+logistic_regression,topic,weighted_f1,0.000000,ok,12,6,42,11
+zero_shot_llm,subject,accuracy,NA,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set,12,6,42,0
+zero_shot_llm,subject,macro_f1,NA,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set,12,6,42,0
+zero_shot_llm,subject,weighted_f1,NA,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set,12,6,42,0
+zero_shot_llm,topic,accuracy,NA,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set,12,6,42,0
+zero_shot_llm,topic,macro_f1,NA,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set,12,6,42,0
+zero_shot_llm,topic,weighted_f1,NA,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set,12,6,42,0
+word_tfidf+logistic_regression,subject,accuracy,1.000000,ok,12,6,42,0
+word_tfidf+logistic_regression,subject,macro_f1,1.000000,ok,12,6,42,0
+word_tfidf+logistic_regression,subject,weighted_f1,1.000000,ok,12,6,42,0
+word_tfidf+logistic_regression,topic,accuracy,0.000000,ok,12,6,42,0
+word_tfidf+logistic_regression,topic,macro_f1,0.000000,ok,12,6,42,0
+word_tfidf+logistic_regression,topic,weighted_f1,0.000000,ok,12,6,42,0
+char_tfidf+logistic_regression,subject,accuracy,1.000000,ok,12,6,42,0
+char_tfidf+logistic_regression,subject,macro_f1,1.000000,ok,12,6,42,0
+char_tfidf+logistic_regression,subject,weighted_f1,1.000000,ok,12,6,42,0
+char_tfidf+logistic_regression,topic,accuracy,0.000000,ok,12,6,42,0
+char_tfidf+logistic_regression,topic,macro_f1,0.000000,ok,12,6,42,0
+char_tfidf+logistic_regression,topic,weighted_f1,0.000000,ok,12,6,42,0
+majority,subject,accuracy,0.166667,ok,12,6,42,0
+majority,subject,macro_f1,0.047619,ok,12,6,42,0
+majority,subject,weighted_f1,0.047619,ok,12,6,42,0
+majority,topic,accuracy,0.333333,ok,12,6,42,0
+majority,topic,macro_f1,0.166667,ok,12,6,42,0
+majority,topic,weighted_f1,0.166667,ok,12,6,42,0

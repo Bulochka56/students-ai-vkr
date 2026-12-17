@@ -1,8 +1,8 @@
 """Схемы ответов API.
 
-Контракт shared/api_spec.md v0.1 фиксирует эндпоинты и формат ответа чата
+Контракт shared/api_spec.md v0.2 фиксирует эндпоинты и формат ответа чата
 ({answer, sources[], answerable}). Поля остальных ответов в контракте не описаны:
-здесь они предложены бэкендом и требуют согласования с потоком mobile (см. README).
+Поля согласованы потоками backend и mobile в shared/api_spec.md v0.2.
 """
 
 from datetime import datetime
@@ -74,3 +74,4 @@ class ChatResponse(BaseModel):
     answer: str
     sources: list[ChatSource]
     answerable: bool
+

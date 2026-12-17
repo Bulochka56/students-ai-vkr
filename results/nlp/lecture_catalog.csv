@@ -1,0 +1,19 @@
+id,subject,topic,text_path
+bio_01,Биология,Строение клетки,research_nlp\corpus\bio_01.txt
+bio_02,Биология,Фотосинтез,research_nlp\corpus\bio_02.txt
+bio_03,Биология,Законы Менделя и основы генетики,research_nlp\corpus\bio_03.txt
+cs_01,Информатика и программирование,Алгоритмы сортировки и их сложность,research_nlp\corpus\cs_01.txt
+cs_02,Информатика и программирование,Реляционные базы данных и SQL,research_nlp\corpus\cs_02.txt
+cs_03,Информатика и программирование,"Компьютерные сети: модель OSI, TCP/IP",research_nlp\corpus\cs_03.txt
+econ_01,Экономика,"Спрос и предложение, рыночное равновесие",research_nlp\corpus\econ_01.txt
+econ_02,Экономика,Инфляция и денежно-кредитная политика,research_nlp\corpus\econ_02.txt
+econ_03,Экономика,Монополия,research_nlp\corpus\econ_03.txt
+hist_01,История России,Крещение Руси и Древнерусское государство,research_nlp\corpus\hist_01.txt
+hist_02,История России,Полтавская битва,research_nlp\corpus\hist_02.txt
+hist_03,История России,Реформы Петра I,research_nlp\corpus\hist_03.txt
+math_01,Математический анализ,Пределы и непрерывность функции,research_nlp\corpus\math_01.txt
+math_02,Математический анализ,Производная и её применение,research_nlp\corpus\math_02.txt
+math_03,Математический анализ,Определённый интеграл,research_nlp\corpus\math_03.txt
+phys_01,Физика,Законы Ньютона и динамика материальной точки,research_nlp\corpus\phys_01.txt
+phys_02,Физика,Термодинамика: первое и второе начало,research_nlp\corpus\phys_02.txt
+phys_03,Физика,Электромагнитная индукция,research_nlp\corpus\phys_03.txt

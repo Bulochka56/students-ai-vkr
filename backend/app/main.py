@@ -13,8 +13,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     app = FastAPI(
         title="Ассистент по рукописным конспектам",
-        version="0.1.0",
-        description="Бэкенд ВКР. Контракт: shared/api_spec.md v0.1. OCR, классификация и RAG пока заглушки.",
+        version="0.2.0",
+        description="Бэкенд ВКР. Контракт: shared/api_spec.md v0.2. OCR подключается через выбранный движок, классификация и суммаризация пока не подключены.",
     )
     settings.storage_dir.mkdir(parents=True, exist_ok=True)
     app.state.settings = settings
@@ -31,3 +31,4 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
 
 app = create_app()
+

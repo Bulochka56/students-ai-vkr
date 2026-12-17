@@ -14,7 +14,7 @@ class MockNotesApi implements NotesApi {
   Future<void> _wait() => Future<void>.delayed(delay);
 
   @override
-  Future<String> uploadNote(List<XFile> pages) async {
+  Future<NoteUpload> uploadNote(List<XFile> pages) async {
     if (pages.isEmpty) throw ApiException('Нет файлов', statusCode: 422);
     await _wait();
     final id = 'mock-${++_counter}';
@@ -38,7 +38,7 @@ class MockNotesApi implements NotesApi {
       topic: 'Производная',
       summary: 'Конспект о понятии производной и её смысле как скорости изменения (мок).',
     );
-    return id;
+    return NoteUpload(noteId: id, status: 'ready', pages: pages.length);
   }
 
   @override

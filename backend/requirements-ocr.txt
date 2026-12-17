@@ -1,0 +1,5 @@
+# Зависимости для настоящего OCR PaddleOCR (установка отдельно от базового сервера)
+paddlepaddle==3.2.0
+paddleocr==3.3.0
+opencv-python-headless>=4.10,<5
+numpy>=1.24,<3

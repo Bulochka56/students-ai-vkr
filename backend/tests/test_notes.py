@@ -74,6 +74,18 @@ def test_chat_format_matches_contract(client):
     assert body["answerable"] is False and body["sources"] == []
 
 
+def test_chat_retrieves_evidence_and_refuses_unknown(client):
+    note_id = upload(client).json()["note_id"]
+    note = client.app.state.store.get(note_id)
+    note.pages[0].text = "Алгоритм сортировки — это алгоритм для упорядочивания элементов в списке. Машина Холлерита использовалась для обработки данных."
+    hit = client.post(f"/notes/{note_id}/chat", json={"question": "Что такое алгоритм сортировки?"}).json()
+    assert hit["answerable"] is True
+    assert hit["sources"][0]["page"] == 0
+    assert "упорядочивания" in hit["answer"]
+    miss = client.post(f"/notes/{note_id}/chat", json={"question": "Сколько стоила машина Холлерита?"}).json()
+    assert miss["answerable"] is False and miss["sources"] == []
+
+
 def test_chat_empty_question(client):
     note_id = upload(client).json()["note_id"]
     assert client.post(f"/notes/{note_id}/chat", json={"question": ""}).status_code == 422
@@ -112,3 +124,4 @@ def test_gigachat_requires_credentials(tmp_path, monkeypatch):
     monkeypatch.setenv("GIGACHAT_CREDENTIALS", "x")
     s = Settings(_env_file=None, storage_dir=tmp_path / "s", llm_provider="gigachat")
     assert get_llm_provider(s).name == "gigachat"
+

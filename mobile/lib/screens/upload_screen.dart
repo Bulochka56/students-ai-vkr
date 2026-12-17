@@ -39,8 +39,8 @@ class _UploadScreenState extends State<UploadScreen> {
       _error = null;
     });
     try {
-      final id = await widget.api.uploadNote(List.of(_pages));
-      if (mounted) Navigator.of(context).pop(id);
+      final receipt = await widget.api.uploadNote(List.of(_pages));
+      if (mounted) Navigator.of(context).pop(receipt.noteId);
     } catch (e) {
       if (mounted) {
         setState(() {

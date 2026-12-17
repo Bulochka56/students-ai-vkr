@@ -11,7 +11,7 @@ void main() {
   final photo = XFile.fromData(Uint8List.fromList([1, 2, 3]), name: 'p.jpg');
 
   test('загрузка, чтение, список, удаление', () async {
-    final id = await api.uploadNote([photo, photo]);
+    final id = (await api.uploadNote([photo, photo])).noteId;
     final note = await api.getNote(id);
     expect(note.pages.length, 2);
     expect((await api.listNotes()).length, 1);
@@ -20,7 +20,7 @@ void main() {
   });
 
   test('чат: ответ с источником и отказ', () async {
-    final id = await api.uploadNote([photo]);
+    final id = (await api.uploadNote([photo])).noteId;
     final ok = await api.chat(id, 'Что такое производная?');
     expect(ok.answerable, isTrue);
     expect(ok.sources, isNotEmpty);

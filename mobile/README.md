@@ -37,4 +37,5 @@ lib/
   screens/ notes_list_screen.dart, upload_screen.dart, note_detail_screen.dart
 test/mock_api_test.dart
 ```
-Формат ответов взят из `backend/README.md` (предложение для api_spec v0.2); контракт не менялся.
+Формат ответов соответствует согласованному `../shared/api_spec.md` v0.2. Реальный клиент отправляет повторяющееся multipart-поле `files`, сохраняет MIME-типы фото и разбирает JSON `detail` у ошибок.
+

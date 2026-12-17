@@ -6,7 +6,7 @@ import '../models.dart';
 /// MockNotesApi (без сервера) и HttpNotesApi (настоящий бэкенд).
 abstract class NotesApi {
   /// POST /notes: загрузить фото страниц по порядку, вернуть note_id.
-  Future<String> uploadNote(List<XFile> pages);
+  Future<NoteUpload> uploadNote(List<XFile> pages);
 
   /// GET /notes/{id}
   Future<Note> getNote(String id);

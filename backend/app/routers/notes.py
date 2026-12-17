@@ -1,4 +1,4 @@
-"""Эндпоинты /notes по контракту shared/api_spec.md v0.1."""
+"""Эндпоинты /notes по контракту shared/api_spec.md v0.2."""
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile, status
 
@@ -13,6 +13,7 @@ from app.schemas import (
     PageResult,
 )
 from app.storage import Note, NoteStore
+from app.services.rag import answer_from_pages
 
 router = APIRouter(prefix="/notes", tags=["notes"])
 
@@ -117,10 +118,13 @@ def get_note(note_id: str, store: NoteStore = Depends(get_store)) -> NoteDetail:
 
 @router.post("/{note_id}/chat", response_model=ChatResponse)
 def chat(note_id: str, body: ChatRequest, store: NoteStore = Depends(get_store)) -> ChatResponse:
-    _require(store, note_id)
-    # Заглушка: RAG подключится после research_nlp. Пока честно отказываем, а не выдумываем ответ.
+    note = _require(store, note_id)
+    hit = answer_from_pages(body.question, note.pages)
+    if hit is not None:
+        page, fragment = hit
+        return ChatResponse(answer=fragment, sources=[{"page": page, "fragment": fragment}], answerable=True)
     return ChatResponse(
-        answer="Модуль ответов на вопросы пока не подключён (заглушка), поэтому ответа по тексту лекции нет.",
+        answer="В тексте выбранного конспекта ответа нет.",
         sources=[],
         answerable=False,
     )
@@ -130,3 +134,4 @@ def chat(note_id: str, body: ChatRequest, store: NoteStore = Depends(get_store))
 def delete_note(note_id: str, store: NoteStore = Depends(get_store)) -> None:
     if not store.delete(note_id):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Конспект не найден")
+

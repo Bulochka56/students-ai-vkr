@@ -1,0 +1,25 @@
+id,split,target,model,true,predicted,status
+bio_02,validation,subject,lsa_embedding+logistic_regression,bio,bio,ok
+cs_03,validation,subject,lsa_embedding+logistic_regression,cs,cs,ok
+econ_02,validation,subject,lsa_embedding+logistic_regression,econ,econ,ok
+hist_03,validation,subject,lsa_embedding+logistic_regression,hist,hist,ok
+math_01,validation,subject,lsa_embedding+logistic_regression,math,math,ok
+phys_01,validation,subject,lsa_embedding+logistic_regression,phys,phys,ok
+bio_02,validation,topic,lsa_embedding+logistic_regression,02,01,ok
+cs_03,validation,topic,lsa_embedding+logistic_regression,03,01,ok
+econ_02,validation,topic,lsa_embedding+logistic_regression,02,01,ok
+hist_03,validation,topic,lsa_embedding+logistic_regression,03,01,ok
+math_01,validation,topic,lsa_embedding+logistic_regression,01,02,ok
+phys_01,validation,topic,lsa_embedding+logistic_regression,01,02,ok
+bio_02,validation,subject,zero_shot_llm,bio,UNAVAILABLE,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set
+cs_03,validation,subject,zero_shot_llm,cs,UNAVAILABLE,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set
+econ_02,validation,subject,zero_shot_llm,econ,UNAVAILABLE,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set
+hist_03,validation,subject,zero_shot_llm,hist,UNAVAILABLE,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set
+math_01,validation,subject,zero_shot_llm,math,UNAVAILABLE,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set
+phys_01,validation,subject,zero_shot_llm,phys,UNAVAILABLE,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set
+bio_02,validation,topic,zero_shot_llm,02,UNAVAILABLE,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set
+cs_03,validation,topic,zero_shot_llm,03,UNAVAILABLE,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set
+econ_02,validation,topic,zero_shot_llm,02,UNAVAILABLE,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set
+hist_03,validation,topic,zero_shot_llm,03,UNAVAILABLE,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set
+math_01,validation,topic,zero_shot_llm,01,UNAVAILABLE,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set
+phys_01,validation,topic,zero_shot_llm,01,UNAVAILABLE,unavailable: ZERO_SHOT_LLM_URL and ZERO_SHOT_LLM_MODEL are not set
