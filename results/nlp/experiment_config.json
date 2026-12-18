@@ -1,0 +1,47 @@
+{
+  "command": "python research_nlp/run_tfidf_baseline.py --seed 42",
+  "seed": 42,
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "scikit_learn": "1.9.1",
+  "corpus_dir": "research_nlp/corpus",
+  "n_documents": 18,
+  "train_documents": 12,
+  "validation_documents": 6,
+  "split_unit": "whole lecture document",
+  "split_rule": "one validation lecture per subject; validation has two lectures for each topic code 01/02/03",
+  "vectorizers": {
+    "word_tfidf": {
+      "analyzer": "word",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "sublinear_tf": true
+    },
+    "char_tfidf": {
+      "analyzer": "char",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "sublinear_tf": true
+    }
+  },
+  "classifier": {
+    "name": "LogisticRegression",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 2000
+  },
+  "targets": [
+    "subject",
+    "topic"
+  ],
+  "metrics": [
+    "accuracy",
+    "macro_f1",
+    "weighted_f1"
+  ],
+  "external_api_used": false
+}

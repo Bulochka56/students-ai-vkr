@@ -15,6 +15,17 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
     }
+
+    // Resolve plugin implementations directly from the local Gradle cache.
+    // This keeps offline Android builds from requiring plugin marker JARs.
+    resolutionStrategy {
+        eachPlugin {
+            when (requested.id.id) {
+                "com.android.application" -> useModule("com.android.tools.build:gradle:9.3.1")
+                "org.jetbrains.kotlin.android" -> useModule("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20")
+            }
+        }
+    }
 }
 
 plugins {

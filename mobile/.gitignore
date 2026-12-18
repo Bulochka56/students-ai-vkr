@@ -1,6 +1,9 @@
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
+.flutter-local/
+.gradle-home-build/
+flutter-git-config
 .packages
 build/
 android/.gradle/

@@ -39,19 +39,25 @@ class Note {
     this.summary,
   });
 
-  factory Note.fromJson(Map<String, dynamic> j) => Note(
-        id: (j['note_id'] ?? j['id']) as String,
-        status: (j['status'] as String?) ?? 'ready',
-        createdAt: j['created_at'] == null ? null : DateTime.tryParse(j['created_at'] as String),
-        text: (j['text'] as String?) ?? '',
-        pages: ((j['pages'] as List?) ?? const [])
-            .whereType<Map<String, dynamic>>()
-            .map(PageText.fromJson)
-            .toList(),
-        subject: j['subject'] as String?,
-        topic: j['topic'] as String?,
-        summary: j['summary'] as String?,
-      );
+  factory Note.fromJson(Map<String, dynamic> j) {
+    // GET /notes содержит краткие элементы с pages: int, а GET /notes/{id}
+    // содержит pages: [{index, text, ...}]. Разбираем оба варианта.
+    final rawPages = j['pages'];
+    final pageItems = rawPages is List ? rawPages : const <dynamic>[];
+    return Note(
+      id: (j['note_id'] ?? j['id']) as String,
+      status: (j['status'] as String?) ?? 'ready',
+      createdAt: j['created_at'] == null ? null : DateTime.tryParse(j['created_at'] as String),
+      text: (j['text'] as String?) ?? '',
+      pages: pageItems
+          .whereType<Map<String, dynamic>>()
+          .map(PageText.fromJson)
+          .toList(),
+      subject: j['subject'] as String?,
+      topic: j['topic'] as String?,
+      summary: j['summary'] as String?,
+    );
+  }
 }
 
 class NoteUpload {

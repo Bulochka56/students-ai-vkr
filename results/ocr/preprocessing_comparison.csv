@@ -1,0 +1,9 @@
+dataset,method,preprocessing,split,n_images,CER,WER,empty_predictions,engine_errors,total_seconds,mean_seconds,prediction_file,date
+notebooks_pages,trocr_det,none,val,50,0.59212,0.82793,0,0,969.888,19.398,results/ocr/predictions/notebooks_pages__trocr_det__none__val.jsonl,2026-12-18
+notebooks_pages,trocr_det,clahe,val,50,0.60262,0.83710,0,0,970.964,19.419,results/ocr/predictions/notebooks_pages__trocr_det__clahe__val.jsonl,2026-12-18
+notebooks_pages,trocr_det,otsu,val,50,0.64011,0.87505,0,0,850.954,17.019,results/ocr/predictions/notebooks_pages__trocr_det__otsu__val.jsonl,2026-12-18
+notebooks_pages,trocr_det,deskew,val,50,0.60690,0.83902,0,0,956.690,19.134,results/ocr/predictions/notebooks_pages__trocr_det__deskew__val.jsonl,2026-12-18
+notebooks_pages,paddleocr,none,val,50,0.72693,0.95277,0,0,1031.561,20.631,results/ocr/predictions/notebooks_pages__paddleocr__none__val.jsonl,2026-12-18
+notebooks_pages,paddleocr,clahe,val,50,0.73711,0.95650,0,0,1046.855,20.937,results/ocr/predictions/notebooks_pages__paddleocr__clahe__val.jsonl,2026-12-18
+notebooks_pages,paddleocr,otsu,val,50,0.73784,0.95608,1,0,965.275,19.306,results/ocr/predictions/notebooks_pages__paddleocr__otsu__val.jsonl,2026-12-18
+notebooks_pages,paddleocr,deskew,val,50,0.73587,0.95480,0,0,940.789,18.816,results/ocr/predictions/notebooks_pages__paddleocr__deskew__val.jsonl,2026-12-18

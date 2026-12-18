@@ -3,15 +3,18 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import itertools
 import json
 import random
+import sys
 from pathlib import Path
 
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
+import sklearn
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "research_nlp" / "corpus"
@@ -66,6 +69,58 @@ def load_documents():
     return docs
 
 
+def write_corpus_validation(docs, output):
+    """Сохраняет проверяемую сводку состава корпуса и происхождения текстов."""
+    source_path = CORPUS / "sources.json"
+    sources = json.loads(source_path.read_text(encoding="utf-8"))
+    source_by_id = {row.get("id"): row for row in sources}
+    ids = {d["id"] for d in docs}
+    rows = []
+    for d in docs:
+        text = d["text"]
+        rows.append({
+            "id": d["id"], "subject": d["subject"], "topic": d["topic"],
+            "word_count": len(text.split()), "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+            "source_present": d["id"] in source_by_id,
+            "source_url": source_by_id.get(d["id"], {}).get("url"),
+            "license": source_by_id.get(d["id"], {}).get("license"),
+            "source_word_count": source_by_id.get(d["id"], {}).get("words"),
+        })
+    validation = {
+        "n_documents": len(docs), "expected_n_documents": len(CATALOG),
+        "catalog_ids_match_sources": ids == set(source_by_id),
+        "missing_source_ids": sorted(ids - set(source_by_id)),
+        "unexpected_source_ids": sorted(set(source_by_id) - ids),
+        "all_texts_nonempty": all(r["word_count"] > 0 for r in rows),
+        "subject_counts": {code: sum(d["subject_code"] == code for d in docs) for code in sorted({d["subject_code"] for d in docs})},
+        "topic_counts": {code: sum(d["topic_code"] == code for d in docs) for code in sorted({d["topic_code"] for d in docs})},
+        "documents": rows,
+    }
+    (output / "corpus_validation.json").write_text(json.dumps(validation, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not validation["catalog_ids_match_sources"] or not validation["all_texts_nonempty"]:
+        raise ValueError("Проверка корпуса не пройдена: метки/источники или тексты не соответствуют ожиданиям")
+
+
+def write_ocr_status(output):
+    """Фиксирует, есть ли OCR-выводы, относящиеся к этим 18 лекциям."""
+    prediction_dir = ROOT / "results" / "ocr" / "predictions"
+    matching = []
+    if prediction_dir.exists():
+        for path in prediction_dir.rglob("*"):
+            if path.is_file() and any(path.stem.startswith(doc_id) for doc_id in CATALOG):
+                matching.append(str(path.relative_to(ROOT)))
+    lines = ["# Проверка OCR-выводов для NLP-корпуса", "",
+             "Для классификации использованы эталонные открытые тексты из `research_nlp/corpus`, а не фотографии рукописных конспектов.", ""]
+    if matching:
+        lines += ["Найдены файлы с идентификаторами лекций:", "", *[f"- `{x}`" for x in sorted(matching)], "",
+                  "Их соответствие эталонным текстам требует отдельной проверки; в этот baseline они не включались."]
+    else:
+        lines += ["OCR-выводов, сопоставленных с идентификаторами `phys_01` ... `econ_03`, не найдено.",
+                  "Доступные OCR-артефакты относятся к отдельным наборам рукописных страниц и не имеют разметки этих 18 лекций.",
+                  "Поэтому влияние OCR-ошибок на классификацию в этом прогоне не оценивалось; это ограничение эксперимента."]
+    (output / "ocr_comparison_status.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def split_documents(docs, seed):
     """6 validation lectures: one per subject and exactly two per topic code."""
     rng = random.Random(seed)
@@ -107,6 +162,8 @@ def main():
     if set(d["id"] for d in train) & set(d["id"] for d in val):
         raise AssertionError("Утечка лекции между train и validation")
     args.output.mkdir(parents=True, exist_ok=True)
+    write_corpus_validation(docs, args.output)
+    write_ocr_status(args.output)
 
     with (args.output / "lecture_catalog.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["id", "subject", "topic", "text_path"]); w.writeheader()
@@ -117,6 +174,18 @@ def main():
                   "topic_class_definition": "номер темы внутри предмета (01/02/03); название в lecture_catalog.csv",
                   "train_ids": [d["id"] for d in train], "validation_ids": [d["id"] for d in val]}
     (args.output / "classes_and_split.json").write_text(json.dumps(class_info, ensure_ascii=False, indent=2), encoding="utf-8")
+    (args.output / "experiment_config.json").write_text(json.dumps({
+        "command": "python research_nlp/run_tfidf_baseline.py --seed 42",
+        "seed": args.seed, "python": sys.version, "numpy": np.__version__, "scikit_learn": sklearn.__version__,
+        "corpus_dir": "research_nlp/corpus", "n_documents": len(docs), "train_documents": len(train),
+        "validation_documents": len(val), "split_unit": "whole lecture document",
+        "split_rule": "one validation lecture per subject; validation has two lectures for each topic code 01/02/03",
+        "vectorizers": {"word_tfidf": {"analyzer": "word", "ngram_range": [1, 2], "sublinear_tf": True},
+                        "char_tfidf": {"analyzer": "char", "ngram_range": [3, 5], "sublinear_tf": True}},
+        "classifier": {"name": "LogisticRegression", "C": 1.0, "solver": "lbfgs", "max_iter": 2000},
+        "targets": ["subject", "topic"], "metrics": ["accuracy", "macro_f1", "weighted_f1"],
+        "external_api_used": False,
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
 
     metrics_rows, prediction_rows = [], []
     configs = {"word_tfidf": dict(analyzer="word", ngram_range=(1, 2), token_pattern=r"(?u)\b\w+\b"),
@@ -154,7 +223,7 @@ def main():
         for target in ("subject", "topic"):
             row = {r["metric"]: r["value"] for r in metrics_rows if r["model"] == model and r["target"] == target}
             summary.append(f"| {model} | {target} | {row['accuracy']} | {row['macro_f1']} | {row['weighted_f1']} |")
-    summary += ["", "Лучший вариант по предмету: word и char TF-IDF + LogisticRegression (macro-F1=1.000000, accuracy=1.000000). Для темы по macro-F1 лучше majority baseline (0.166667), тогда как обе TF-IDF модели получили 0.000000; это нестабильная оценка на шести validation-лекциях.", "", "Результаты baseline нужны для последующего сравнения с эмбеддингами и zero-shot LLM.", "", "Метрики, предсказания и матрицы ошибок сохранены в results/nlp/.", "", "## Методическая ссылка", "", "Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. https://doi.org/10.48550/arXiv.2609.00065"]
+    summary += ["", "## Интерпретация результата по теме", "", "Обе TF-IDF-модели получили нулевые значения по теме на этом split: шесть validation-лекций классифицировались неверно. Это ожидаемо может происходить из-за постановки разметки: код 01/02/03 обозначает порядковый номер темы внутри каждого предмета, а не общую семантическую тему. Поэтому один и тот же код объединяет, например, пределы, клетку и законы Ньютона; лексические признаки не обязаны переноситься между предметами. Кроме того, оценка основана всего на шести validation-документах и одном разбиении. Нулевой результат является сигналом для уточнения постановки и расширения корпуса, но не доказывает полный провал TF-IDF для тематической классификации.", "", "Лучший результат по предмету у word и char TF-IDF + LogisticRegression: accuracy и macro-F1 равны 1.000000. Majority baseline даёт 0.166667 по предмету и 0.333333 по теме.", "", "Результаты baseline нужны для последующего сравнения с эмбеддингами и zero-shot LLM.", "", "Метрики, предсказания и матрицы ошибок сохранены в results/nlp/.", "", "## Методическая ссылка", "", "Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. https://doi.org/10.48550/arXiv.2609.00065"]
     (args.output / "tfidf_baseline_summary.md").write_text("\n".join(summary) + "\n", encoding="utf-8")
     print(json.dumps({"train": len(train), "validation": len(val), "seed": args.seed, "output": str(args.output)}, ensure_ascii=False))
 

@@ -27,6 +27,11 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // Локальный AVD использует x86_64; сборка только этой ABI не требует
+        // отсутствующих в offline-кэше ARM engine artifacts.
+        ndk {
+            abiFilters += "x86_64"
+        }
     }
 
     buildTypes {

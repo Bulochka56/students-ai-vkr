@@ -14,9 +14,20 @@ class NoteDetailScreen extends StatefulWidget {
 }
 
 class _NoteDetailScreenState extends State<NoteDetailScreen> {
-  late final Future<Note> _note = widget.api.getNote(widget.noteId);
+  late final Future<Note> _note = _loadNote();
   final _controller = TextEditingController();
   final List<(String, ChatAnswer?)> _chat = []; // (вопрос, ответ или null пока ждём)
+
+  Future<Note> _loadNote() async {
+    var note = await widget.api.getNote(widget.noteId);
+    // Контракт v0.2 допускает асинхронную обработку OCR. Обновляем карточку,
+    // пока backend не сообщит ready/failed, но не зависаем навсегда при сбое.
+    for (var attempt = 0; note.status == 'processing' && attempt < 30; attempt++) {
+      await Future<void>.delayed(const Duration(seconds: 1));
+      note = await widget.api.getNote(widget.noteId);
+    }
+    return note;
+  }
 
   @override
   void dispose() {
@@ -79,6 +90,11 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                   children: [
                     Text(n.subject ?? 'Предмет не определён', style: Theme.of(context).textTheme.titleLarge),
                     if (n.topic != null) Text('Тема: ${n.topic}'),
+                    Text('Статус: ${n.status}'),
+                    Text('Страниц: ${n.pages.length}'),
+                    if (n.status == 'failed')
+                      Text('Распознавание не удалось',
+                          style: TextStyle(color: Theme.of(context).colorScheme.error)),
                     if (n.summary != null) ...[
                       const SizedBox(height: 12),
                       Text('Кратко', style: Theme.of(context).textTheme.titleMedium),
