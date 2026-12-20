@@ -13,7 +13,11 @@ class Settings(BaseSettings):
     max_upload_mb: int = 15
     max_pages: int = 30
     ocr_engine: str = "stub"
-    llm_provider: str = "stub"  # stub | gigachat
+    subject_model_path: Path | None = None
+    llm_provider: str = "stub"  # stub | llama_cpp | gigachat
+    llama_cpp_port: int = Field(default=8080, ge=1, le=65535)
+    llama_cpp_model: str = Field(default="qwen2.5-1.5b-instruct", min_length=1)
+    llama_cpp_timeout_seconds: float = Field(default=30.0, gt=0, allow_inf_nan=False)
     # Секреты читаются из окружения/.env без префикса NOTES_ и не попадают в логи (SecretStr).
     gigachat_credentials: SecretStr | None = Field(default=None, validation_alias="GIGACHAT_CREDENTIALS")
     gigachat_scope: str = Field(default="GIGACHAT_API_PERS", validation_alias="GIGACHAT_SCOPE")

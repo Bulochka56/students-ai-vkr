@@ -1,0 +1,162 @@
+{
+  "experiment": "balanced_lecture_classification",
+  "date": "2026-12-20",
+  "seed": 42,
+  "split_rule": "Shuffle sorted subjects then sorted topics with one random.Random(seed). Zero-based fold index = (topic_index - subject_index) % 3 in the shuffled orders.",
+  "classes": {
+    "subject": [
+      "bio",
+      "cs",
+      "econ",
+      "hist",
+      "math",
+      "phys"
+    ],
+    "topic": [
+      "01",
+      "02",
+      "03"
+    ]
+  },
+  "catalog": "results/nlp/lecture_catalog.csv",
+  "classifier": {
+    "name": "LogisticRegression",
+    "C": 1.0,
+    "max_iter": 2000,
+    "solver": "lbfgs",
+    "random_state": 42
+  },
+  "tfidf": {
+    "word_tfidf": {
+      "lowercase": true,
+      "strip_accents": "unicode",
+      "min_df": 1,
+      "sublinear_tf": true,
+      "analyzer": "word",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "token_pattern": "(?u)\\b\\w+\\b"
+    },
+    "char_tfidf": {
+      "lowercase": true,
+      "strip_accents": "unicode",
+      "min_df": 1,
+      "sublinear_tf": true,
+      "analyzer": "char",
+      "ngram_range": [
+        3,
+        5
+      ]
+    },
+    "lsa_embedding": {
+      "lowercase": true,
+      "strip_accents": "unicode",
+      "min_df": 1,
+      "sublinear_tf": true,
+      "analyzer": "word",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "token_pattern": "(?u)\\b\\w+\\b"
+    }
+  },
+  "lsa": {
+    "name": "TruncatedSVD",
+    "n_components": "max(1, min(100, n_train - 1, n_features - 1))",
+    "random_state": 42,
+    "normalization": "L2"
+  },
+  "majority_tie_break": "lexicographically smallest code among the most frequent train classes",
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.3.5",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.1"
+  },
+  "hardware": {
+    "device": "CPU",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "compute_threads": 1
+  },
+  "external_api_used": false,
+  "folds": [
+    {
+      "fold": "fold_1",
+      "train_ids": [
+        "bio_01",
+        "bio_02",
+        "cs_01",
+        "cs_02",
+        "econ_02",
+        "econ_03",
+        "hist_01",
+        "hist_03",
+        "math_01",
+        "math_03",
+        "phys_02",
+        "phys_03"
+      ],
+      "validation_ids": [
+        "bio_03",
+        "cs_03",
+        "econ_01",
+        "hist_02",
+        "math_02",
+        "phys_01"
+      ]
+    },
+    {
+      "fold": "fold_2",
+      "train_ids": [
+        "bio_02",
+        "bio_03",
+        "cs_02",
+        "cs_03",
+        "econ_01",
+        "econ_03",
+        "hist_01",
+        "hist_02",
+        "math_01",
+        "math_02",
+        "phys_01",
+        "phys_03"
+      ],
+      "validation_ids": [
+        "bio_01",
+        "cs_01",
+        "econ_02",
+        "hist_03",
+        "math_03",
+        "phys_02"
+      ]
+    },
+    {
+      "fold": "fold_3",
+      "train_ids": [
+        "bio_01",
+        "bio_03",
+        "cs_01",
+        "cs_03",
+        "econ_01",
+        "econ_02",
+        "hist_02",
+        "hist_03",
+        "math_02",
+        "math_03",
+        "phys_01",
+        "phys_02"
+      ],
+      "validation_ids": [
+        "bio_02",
+        "cs_02",
+        "econ_03",
+        "hist_01",
+        "math_01",
+        "phys_03"
+      ]
+    }
+  ]
+}

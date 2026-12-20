@@ -1,0 +1,17 @@
+method,target,metric,n_folds,mean,sample_std,min,max
+word_tfidf+logistic_regression,subject,accuracy,3,1.000000,0.000000,1.000000,1.000000
+word_tfidf+logistic_regression,subject,macro_f1,3,1.000000,0.000000,1.000000,1.000000
+word_tfidf+logistic_regression,topic,accuracy,3,0.000000,0.000000,0.000000,0.000000
+word_tfidf+logistic_regression,topic,macro_f1,3,0.000000,0.000000,0.000000,0.000000
+char_tfidf+logistic_regression,subject,accuracy,3,1.000000,0.000000,1.000000,1.000000
+char_tfidf+logistic_regression,subject,macro_f1,3,1.000000,0.000000,1.000000,1.000000
+char_tfidf+logistic_regression,topic,accuracy,3,0.000000,0.000000,0.000000,0.000000
+char_tfidf+logistic_regression,topic,macro_f1,3,0.000000,0.000000,0.000000,0.000000
+lsa_embedding+logistic_regression,subject,accuracy,3,1.000000,0.000000,1.000000,1.000000
+lsa_embedding+logistic_regression,subject,macro_f1,3,1.000000,0.000000,1.000000,1.000000
+lsa_embedding+logistic_regression,topic,accuracy,3,0.000000,0.000000,0.000000,0.000000
+lsa_embedding+logistic_regression,topic,macro_f1,3,0.000000,0.000000,0.000000,0.000000
+majority,subject,accuracy,3,0.166667,0.000000,0.166667,0.166667
+majority,subject,macro_f1,3,0.047619,0.000000,0.047619,0.047619
+majority,topic,accuracy,3,0.333333,0.000000,0.333333,0.333333
+majority,topic,macro_f1,3,0.166667,0.000000,0.166667,0.166667

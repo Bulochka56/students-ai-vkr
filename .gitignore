@@ -16,6 +16,8 @@ __pycache__/
 venv/
 
 # Flutter / Android
+/.dart_local/
+/.flutter_appdata/
 mobile/build/
 mobile/.dart_tool/
 *.apk

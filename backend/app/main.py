@@ -6,6 +6,7 @@ from app.config import Settings, get_settings
 from app.routers import notes
 from app.services.llm import get_llm_provider
 from app.services.ocr import get_ocr_engine
+from app.services.subject import SubjectClassifier
 from app.storage import NoteStore
 
 
@@ -14,12 +15,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title="Ассистент по рукописным конспектам",
         version="0.2.0",
-        description="Бэкенд ВКР. Контракт: shared/api_spec.md v0.2. OCR подключается через выбранный движок, классификация и суммаризация пока не подключены.",
+        description="Бэкенд ВКР. Контракт: shared/api_spec.md v0.2. Поддерживает OCR и определение предмета.",
     )
     settings.storage_dir.mkdir(parents=True, exist_ok=True)
     app.state.settings = settings
     app.state.store = NoteStore(settings.storage_dir)
     app.state.ocr = get_ocr_engine(settings.ocr_engine)
+    app.state.subject_classifier = SubjectClassifier(settings.subject_model_path)
     app.state.llm = get_llm_provider(settings)
     app.include_router(notes.router)
 
